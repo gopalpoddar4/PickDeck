@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.gopalpoddar.pickdeck.presentation.auth.AuthScreen
+import com.gopalpoddar.pickdeck.presentation.profile.ProfileScreen
 import com.gopalpoddar.pickdeck.ui.theme.PickDeckTheme
 
 class MainActivity : ComponentActivity() {
@@ -21,7 +22,16 @@ class MainActivity : ComponentActivity() {
         setContent {
             PickDeckTheme {
                 Scaffold( modifier = Modifier.fillMaxSize() ) { innerPadding ->
-                    AuthScreen(false, {}, R.drawable.google)
+                    ProfileScreen("Gopal Poddar",
+                        "gopalpoddar.contact@gmail.com",
+                        {},
+                        {},
+                        {},
+                        {},
+                        {},
+                        {},
+                        {},
+                        {})
                 }
             }
         }
@@ -34,6 +44,15 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun GreetingPreview() {
     PickDeckTheme {
-        AuthScreen(false, {}, R.drawable.google)
+        ProfileScreen("Gopal Poddar",
+            "gopalpoddar.contact@gmail.com",
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {},
+            {})
     }
 }

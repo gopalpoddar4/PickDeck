@@ -23,8 +23,7 @@ import com.gopalpoddar.pickdeck.presentation.auth.components.GoogleSignInButton
 @Composable
 fun AuthScreen(
     isLoading: Boolean = false,
-    onGoogleSignInClick: () -> Unit,
-    googleIconResId: Int? = null
+    onGoogleSignInClick: () -> Unit
 ) {
     val colorScheme = MaterialTheme.colorScheme
 
@@ -49,8 +48,7 @@ fun AuthScreen(
             ) {
                 GoogleSignInButton(
                     isLoading = isLoading,
-                    onClick = onGoogleSignInClick,
-                    googleIconResId = googleIconResId
+                    onClick = onGoogleSignInClick
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))

@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.gopalpoddar.pickdeck.presentation.auth.AuthScreen
+import com.gopalpoddar.pickdeck.presentation.navigation.PickDeckApp
 import com.gopalpoddar.pickdeck.presentation.profile.ProfileScreen
 import com.gopalpoddar.pickdeck.ui.theme.PickDeckTheme
 
@@ -21,18 +22,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             PickDeckTheme {
-                Scaffold( modifier = Modifier.fillMaxSize() ) { innerPadding ->
-                    ProfileScreen("Gopal Poddar",
-                        "gopalpoddar.contact@gmail.com",
-                        {},
-                        {},
-                        {},
-                        {},
-                        {},
-                        {},
-                        {},
-                        {})
-                }
+                PickDeckApp(isUserLoggedIn = false)
             }
         }
     }

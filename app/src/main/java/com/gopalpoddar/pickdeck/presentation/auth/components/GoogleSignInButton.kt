@@ -22,12 +22,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.gopalpoddar.pickdeck.R
 
 @Composable
 fun GoogleSignInButton(
     isLoading: Boolean,
     onClick: () -> Unit,
-    googleIconResId: Int? = null,
     modifier: Modifier = Modifier
 ) {
     val colorScheme = MaterialTheme.colorScheme
@@ -58,15 +58,13 @@ fun GoogleSignInButton(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center
             ) {
-                if (googleIconResId != null) {
-                    Icon(
-                        painter = painterResource(id = googleIconResId),
-                        contentDescription = null,
-                        tint = Color.Unspecified,
-                        modifier = Modifier.size(22.dp)
-                    )
-                    Spacer(modifier = Modifier.width(12.dp))
-                }
+                Icon(
+                    painter = painterResource(R.drawable.google),
+                    contentDescription = null,
+                    tint = Color.Unspecified,
+                    modifier = Modifier.size(22.dp)
+                )
+                Spacer(modifier = Modifier.width(12.dp))
                 Text(
                     text = "Continue with Google",
                     style = MaterialTheme.typography.titleSmall.copy(

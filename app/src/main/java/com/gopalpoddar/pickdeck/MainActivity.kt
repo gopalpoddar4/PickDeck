@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.gopalpoddar.pickdeck.di.AppContainer
 import com.gopalpoddar.pickdeck.presentation.auth.AuthScreen
 import com.gopalpoddar.pickdeck.presentation.navigation.PickDeckApp
 import com.gopalpoddar.pickdeck.presentation.profile.ProfileScreen
@@ -20,9 +21,14 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        val appContainer = (application as PickDeckApplication).container
         setContent {
             PickDeckTheme {
-                PickDeckApp(isUserLoggedIn = false)
+                PickDeckApp(
+                    appContainer = appContainer,
+                    isUserLoggedIn = appContainer.authRepeatable.currentUser!=null
+                )
             }
         }
     }
@@ -33,16 +39,5 @@ class MainActivity : ComponentActivity() {
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
-    PickDeckTheme {
-        ProfileScreen("Gopal Poddar",
-            "gopalpoddar.contact@gmail.com",
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {},
-            {})
-    }
+
 }

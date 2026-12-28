@@ -22,13 +22,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 
 @Composable
 fun ProfileAvatarSection(
     userName: String,
     userEmail: String,
+    photoUrl: String,
     onEditClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -54,11 +57,13 @@ fun ProfileAvatarSection(
                     ),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(
-                    imageVector = Icons.Rounded.Person,
+                AsyncImage(
+                    model = photoUrl,
                     contentDescription = "Profile Photo",
-                    tint = colorScheme.primary,
-                    modifier = Modifier.size(56.dp)
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(116.dp)
+                        .clip(CircleShape)
                 )
             }
 

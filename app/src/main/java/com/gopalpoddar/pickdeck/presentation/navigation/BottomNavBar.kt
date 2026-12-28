@@ -62,10 +62,10 @@ fun PickDeckBottomBar(
         modifier = modifier
             .fillMaxWidth()
             .navigationBarsPadding()
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = 40.dp, vertical = 10.dp),
         shape = RoundedCornerShape(32.dp),
         color = colorScheme.surface,
-        shadowElevation = 6.dp
+        shadowElevation = 3.dp
     ) {
         Row(
             modifier = Modifier

@@ -24,6 +24,7 @@ import com.gopalpoddar.pickdeck.presentation.auth.AuthViewModel
 import com.gopalpoddar.pickdeck.presentation.cart.CartScreen
 import com.gopalpoddar.pickdeck.presentation.home.HomeScreen
 import com.gopalpoddar.pickdeck.presentation.profile.ProfileScreen
+import com.gopalpoddar.pickdeck.presentation.profile.ProfileViewModel
 import com.gopalpoddar.pickdeck.presentation.wishlist.WishlistScreen
 
 
@@ -99,7 +100,17 @@ fun PickDeckApp(
             }
 
             composable<Route.Profile> {
+                val viewModel: ProfileViewModel = viewModel(
+                    factory = viewModelFactory {
+                        initializer {
+                            ProfileViewModel(
+                                appContainer.profileRepository
+                            )
+                        }
+                    }
+                )
                 ProfileScreen(
+                    viewModel= viewModel,
                     onBagClick = {
                         navController.navigate(Route.Cart) {
                             launchSingleTop = true

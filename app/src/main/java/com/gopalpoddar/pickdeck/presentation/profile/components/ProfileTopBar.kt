@@ -23,7 +23,6 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun ProfileTopBar(
-    title: String = "Account",
     onNotificationClick: () -> Unit,
     onBagClick: () -> Unit,
     modifier: Modifier = Modifier
@@ -36,7 +35,7 @@ fun ProfileTopBar(
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Text(
-            text = title,
+            text = "Account",
             style = MaterialTheme.typography.headlineSmall.copy(
                 fontWeight = FontWeight.Bold
             ),

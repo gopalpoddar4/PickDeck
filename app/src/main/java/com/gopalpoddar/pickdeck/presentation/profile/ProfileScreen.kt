@@ -20,17 +20,19 @@ import androidx.compose.material.icons.outlined.PersonOutline
 import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gopalpoddar.pickdeck.presentation.profile.components.ProfileAvatarSection
 import com.gopalpoddar.pickdeck.presentation.profile.components.ProfileMenuItem
 import com.gopalpoddar.pickdeck.presentation.profile.components.ProfileTopBar
 
 @Composable
 fun ProfileScreen(
-    userName: String = "Gopal Poddar",
-    userEmail: String = "gopal@example.com",
+    viewModel: ProfileViewModel,
     onNotificationClick: () -> Unit = {},
     onBagClick: () -> Unit = {},
     onEditProfileClick: () -> Unit = {},
@@ -40,7 +42,13 @@ fun ProfileScreen(
     onHelpCenterClick: () -> Unit = {},
     onLogoutClick: () -> Unit = {}
 ) {
+
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val colorScheme = MaterialTheme.colorScheme
+
+    LaunchedEffect(uiState.isLoggedOut) {
+        if (uiState.isLoggedOut) onLogoutClick()
+    }
 
     // Soft vertical gradient using Theme.kt colors (no hardcoded hex)
     val backgroundBrush = Brush.verticalGradient(
@@ -70,8 +78,9 @@ fun ProfileScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             ProfileAvatarSection(
-                userName = userName,
-                userEmail = userEmail,
+                userName = uiState.userProfile?.name ?:"User Name",
+                userEmail = uiState.userProfile?.email?:"username@email.com",
+                photoUrl = uiState.userProfile?.photoUrl?:"",
                 onEditClick = onEditProfileClick
             )
 
@@ -102,11 +111,12 @@ fun ProfileScreen(
                     icon = Icons.Outlined.Logout,
                     title = "Logout Option",
                     isDestructive = true,
-                    onClick = onLogoutClick
+                    onClick = {
+                        viewModel.logout()
+                    }
                 )
             }
 
-            // Bottom nav ke peeche content clip na ho iske liye extra space
             Spacer(modifier = Modifier.height(96.dp))
         }
     }
